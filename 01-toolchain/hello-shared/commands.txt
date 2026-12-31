@@ -1,0 +1,10 @@
+export CROSS_COMPILE=aarch64-linux-gnu-
+"${CROSS_COMPILE}gcc" --version
+make clean
+make
+file hello libmessage.so
+"${CROSS_COMPILE}readelf" -d hello
+"${CROSS_COMPILE}readelf" -Ws hello | grep print_message
+"${CROSS_COMPILE}readelf" -Ws libmessage.so | grep print_message
+"${CROSS_COMPILE}readelf" -Ws libmessage.so | grep -E 'printf|puts'
+
